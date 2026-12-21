@@ -33,12 +33,7 @@ a{text-underline-offset:4px}
 .intro h1 em{font-weight:400;color:var(--accent)}
 .intro>p:last-child{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
 .studio{display:grid;grid-template-columns:305px minmax(0,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden;max-width:1250px;margin:0 auto;background:var(--white);box-shadow:0 8px 35px #3b372e04}
-.controls{padding:0 24px 24px;border-right:1px solid var(--line)}
-.chapter-nav{display:flex;border-bottom:1px solid var(--line);margin:0 -24px 28px;padding:0 20px}
-.chapter-nav button{min-height:66px;padding:20px 8px;flex:1;font-size:10px;letter-spacing:.5px;color:var(--muted);position:relative}
-.chapter-nav span{font-size:12px;margin-left:8px;letter-spacing:0}
-.chapter-nav button[aria-selected=true]{color:var(--accent)}
-.chapter-nav button[aria-selected=true]:after{content:"";position:absolute;bottom:-1px;height:2px;background:var(--accent);left:8px;right:8px}
+.controls{padding:24px;border-right:1px solid var(--line)}
 .control-group{border:0;padding:0;margin:0 0 27px;min-width:0}
 .control-group>label,.control-group legend{font-size:9px;letter-spacing:1.3px;font-weight:600;display:block;margin:0 0 13px;padding:0;width:100%}
 .name-group>input{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 11px;background:transparent;width:100%;font-family:Georgia,serif;font-size:18px;letter-spacing:-.3px}
@@ -69,11 +64,6 @@ select{padding-right:18px}
 .room-settings[open] summary>span{transform:rotate(45deg)}
 .details-body{padding-bottom:20px;display:grid;gap:14px}
 input[type=color]{height:42px;width:100%;border:1px solid var(--line);border-radius:3px;background:var(--white);padding:4px}
-input[type=range]{accent-color:var(--green);width:100%;margin:10px 0;min-height:24px}
-.control-group output{float:right;font-size:10px;letter-spacing:0;color:var(--muted)}
-.checkbox-row{display:flex;align-items:center;gap:8px;font-size:11px;line-height:1.7;min-height:35px}
-.checkbox-row input{accent-color:var(--green);width:16px;height:16px}
-.lamp-note{margin:16px 0 24px}
 .save-area{padding-top:25px}
 .save-area>.button{width:100%;justify-content:space-between}
 .save-area>p{font-size:9px;line-height:1.7;color:var(--muted);margin:12px 0 0}
@@ -146,7 +136,6 @@ dialog::backdrop{background:#29271d66;backdrop-filter:blur(3px)}
 }
 @media(max-width:1000px){.studio{grid-template-columns:270px minmax(0,1fr)}
 .controls{padding-left:18px;padding-right:18px}
-.chapter-nav{margin-left:-18px;margin-right:-18px}
 .workspace-top{padding:15px;flex-wrap:wrap}
 .workspace-top>p{width:100%}
 .export-bar{align-items:flex-start;flex-direction:column;padding:20px}
@@ -168,7 +157,7 @@ dialog::backdrop{background:#29271d66;backdrop-filter:blur(3px)}
 .eyebrow{font-size:8px;letter-spacing:1.2px}
 .studio{display:flex;flex-direction:column}
 .workspace{order:0}
-.controls{order:1;border-right:0;border-top:1px solid var(--line);padding:0 20px 22px}
+.controls{order:1;border-right:0;border-top:1px solid var(--line);padding:22px 20px}
 .workspace-top{padding:13px 16px;flex-wrap:nowrap}
 .workspace-top>p{width:auto;font-size:7px;gap:5px;flex-wrap:wrap;max-width:90px}
 #dirty-label{font-size:6px}
@@ -183,8 +172,6 @@ dialog::backdrop{background:#29271d66;backdrop-filter:blur(3px)}
 .export-bar p{font-size:17px}
 .export-bar>div>span{font-size:8px}
 .export-actions .button{font-size:9px;gap:10px;min-height:42px;padding:9px}
-.chapter-nav{margin:0 -20px 24px;padding:0 20px}
-.chapter-nav button{min-height:57px;padding:18px 12px}
 .control-group{margin-bottom:24px}
 .name-group>input{font-size:21px}
 .style-options svg{height:120px}
