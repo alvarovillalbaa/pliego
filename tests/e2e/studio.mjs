@@ -70,14 +70,11 @@ const cases = [
     await page.locator('summary').tap(); await page.locator('#room-width').fill('400'); await page.locator('#room-width').press('Tab');
     await page.locator('#room-height').fill('280'); await page.locator('#room-height').press('Tab'); await page.locator('#room-frame').selectOption('black');
     await page.locator('#view-print').tap(); assert.equal(await page.locator('#preview > svg').getAttribute('width'), '700mm'); await page.locator('#view-room').tap();
-    await page.getByRole('tab', { name: '02 Lámparas' }).tap(); await page.locator('#lamp-kind').selectOption('table');
-    await page.locator('#lamp-height').focus(); await page.keyboard.press('End'); await page.locator('#lamp-diameter').focus(); await page.keyboard.press('End');
-    await page.locator('#lamp-warmth').selectOption('neutral'); await page.locator('#lamp-side').selectOption('left');
-    assert.equal(await page.locator('#preview [data-lamp]').getAttribute('data-height-cm'), '75'); assert.equal(await page.locator('#preview [data-lamp]').getAttribute('data-diameter-cm'), '70');
+    assert.equal(await page.locator('[id^="lamp-"], [data-lamp]').count(), 0);
     const size = await page.locator('#preview > svg > svg').evaluate(svg => ({ width: Number(svg.getAttribute('width')), height: Number(svg.getAttribute('height')) }));
     assert.equal(size.width, 70 * 900 / 400); assert.equal(size.height, 100 * 900 / 400);
-    await more(page); const room = await getDownload(page, () => page.locator('#export-room').click(), 'B02-room'); assert.match(room.toString(), /data-room-width-cm="400"/); assert.match(room.toString(), /data-lamp="table" data-height-cm="75" data-diameter-cm="70"/);
-    await page.getByRole('button', { name: 'Cerrar descargas' }).tap(); await page.locator('#lamp-visible').tap(); assert.equal(await page.locator('#preview [data-lamp]').count(), 0);
+    await more(page); const room = await getDownload(page, () => page.locator('#export-room').click(), 'B02-room'); assert.match(room.toString(), /data-room-width-cm="400"/); assert.doesNotMatch(room.toString(), /data-lamp|lámpara/);
+    await page.getByRole('button', { name: 'Cerrar descargas' }).tap(); assert.equal(await page.locator('#preview [data-lamp]').count(), 0);
     await noOverflow(page); await page.setViewportSize({ width: 320, height: 740 }); await noOverflow(page); await page.setViewportSize({ width: 390, height: 844 }); await screenshot(page, 'B02');
   }],
   ['B03', async context => {
@@ -101,7 +98,7 @@ const cases = [
     const recovery = await getDownload(page, () => page.locator('#recover-library').click(), 'B04-recovery'); assert.equal(recovery.toString(), raw);
     assert.equal(await page.evaluate(key => localStorage.getItem(key), LIBRARY_KEY), raw); await page.getByRole('button', { name: 'Cerrar biblioteca' }).click();
     await more(page); const before = await value(page, 'project-title');
-    await page.locator('#import-file').setInputFiles({ name: 'unknown.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ schema: 'pliego.project', version: 2, project: defaultProject() })) });
+    await page.locator('#import-file').setInputFiles({ name: 'unknown.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ schema: 'pliego.project', version: 3, project: defaultProject() })) });
     await waitFor(async () => (await page.locator('#import-status').textContent()).includes('no reconoce'), 'unknown import refusal'); assert.equal(await value(page, 'project-title'), before);
     await page.locator('#import-file').setInputFiles({ name: 'large.json', mimeType: 'application/json', buffer: Buffer.alloc(65537, 32) });
     await waitFor(async () => (await page.locator('#import-status').textContent()).includes('64 KB'), 'size refusal'); assert.equal(await value(page, 'project-title'), before);

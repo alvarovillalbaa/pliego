@@ -1,4 +1,4 @@
-import { defaultProject, validateProject, clone, STYLES, PALETTES, SIZES, LAMPS, parseBackup, MAX_BACKUP_BYTES, LIBRARY_KEY } from './core.mjs';
+import { defaultProject, validateProject, clone, STYLES, PALETTES, SIZES, openVersion, parseBackup, MAX_BACKUP_BYTES, LIBRARY_KEY } from './core.mjs';
 import { posterSvg, roomSvg } from './art.mjs';
 import { readVersions, saveVersion, deleteVersion, rawLibrary } from './storage.mjs';
 import { download, exportSvg, exportPng, exportProject, exportRoom } from './downloads.mjs';
@@ -22,11 +22,7 @@ for (const [id, palette] of Object.entries(PALETTES)) {
 }
 function render() {
   $('project-title').value = project.title;
-  for (const [id, value] of Object.entries({ 'art-size': project.art.size, 'art-margin': project.art.margin, 'room-width': project.room.width, 'room-height': project.room.height, 'room-wall': project.room.wall, 'room-frame': project.room.frame,
-    'lamp-kind': project.lamp.kind, 'lamp-height': project.lamp.height, 'lamp-diameter': project.lamp.diameter, 'lamp-warmth': project.lamp.warmth, 'lamp-side': project.lamp.side })) $(id).value = value;
-  const bounds = LAMPS[project.lamp.kind]; $('lamp-height').min = bounds.min; $('lamp-height').max = bounds.max; $('lamp-height').value = project.lamp.height;
-  $('lamp-height-label').textContent = project.lamp.kind === 'pendant' ? 'Caída desde el techo' : 'Altura';
-  $('lamp-height-value').textContent = `${project.lamp.height} cm`; $('lamp-diameter-value').textContent = `${project.lamp.diameter} cm`; $('lamp-visible').checked = project.lamp.visible;
+  for (const [id, value] of Object.entries({ 'art-size': project.art.size, 'art-margin': project.art.margin, 'room-width': project.room.width, 'room-height': project.room.height, 'room-wall': project.room.wall, 'room-frame': project.room.frame })) $(id).value = value;
   for (const button of $('style-options').children) {
     const id = button.dataset.style, sample = clone(project); sample.art.style = id;
     button.innerHTML = posterSvg(sample, `thumb-${id}`); const label = document.createElement('span'); label.textContent = STYLES[id]; button.append(label);
@@ -51,23 +47,9 @@ bind('project-title', p => { p.title = $('project-title').value; }, 'change');
 bind('art-size', p => { p.art.size = $('art-size').value; }); bind('art-margin', p => { p.art.margin = Number($('art-margin').value); });
 bind('room-width', p => { p.room.width = Number($('room-width').value); }); bind('room-height', p => { p.room.height = Number($('room-height').value); });
 bind('room-wall', p => { p.room.wall = $('room-wall').value; }, 'input'); bind('room-frame', p => { p.room.frame = $('room-frame').value; });
-bind('lamp-kind', p => { p.lamp.kind = $('lamp-kind').value; p.lamp.height = LAMPS[p.lamp.kind].height; });
-bind('lamp-height', p => { p.lamp.height = Number($('lamp-height').value); }, 'input'); bind('lamp-diameter', p => { p.lamp.diameter = Number($('lamp-diameter').value); }, 'input');
-bind('lamp-warmth', p => { p.lamp.warmth = $('lamp-warmth').value; }); bind('lamp-side', p => { p.lamp.side = $('lamp-side').value; });
-bind('lamp-visible', p => { p.lamp.visible = $('lamp-visible').checked; });
 $('project-form').addEventListener('submit', event => event.preventDefault());
 $('new-variation').addEventListener('click', () => update(p => { p.art.variant = (p.art.variant + 1) % 10000; }));
 
-function tab(name, focus = false) {
-  for (const key of ['art', 'lamp']) { const selected = name === key; $(`${key}-tab`).setAttribute('aria-selected', String(selected)); $(`${key}-tab`).tabIndex = selected ? 0 : -1; $(`${key}-panel`).hidden = !selected; }
-  $('view-print').disabled = name === 'lamp'; if (name === 'lamp') view = 'room'; render(); if (focus) $(`${name}-tab`).focus();
-}
-for (const name of ['art', 'lamp']) {
-  $(`${name}-tab`).addEventListener('click', () => tab(name));
-  $(`${name}-tab`).addEventListener('keydown', event => {
-    if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) { event.preventDefault(); tab(event.key === 'Home' ? 'art' : event.key === 'End' ? 'lamp' : name === 'art' ? 'lamp' : 'art', true); }
-  });
-}
 $('view-room').addEventListener('click', () => { view = 'room'; render(); }); $('view-print').addEventListener('click', () => { view = 'print'; render(); });
 
 function openDialog(dialog) { if (!dialog.open) dialog.showModal(); }
@@ -95,7 +77,7 @@ function renderLibrary() {
     for (const entry of entries) {
       const row = document.createElement('article'); row.className = 'library-item'; const text = document.createElement('div'), title = document.createElement('h3'), detail = document.createElement('p');
       title.textContent = entry.project.title; detail.textContent = `${STYLES[entry.project.art.style]} · ${entry.project.art.size.replace('x', ' × ')} cm · ${new Date(entry.createdAt).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' })}`;
-      text.append(title, detail); const open = document.createElement('button'); open.className = 'button subtle'; open.textContent = 'Abrir'; open.addEventListener('click', () => requestReplacement(entry.project, true));
+      text.append(title, detail); const open = document.createElement('button'); open.className = 'button subtle'; open.textContent = 'Abrir'; open.addEventListener('click', () => requestReplacement(openVersion(entry.project), true));
       const remove = document.createElement('button'); remove.className = 'delete-button'; remove.textContent = 'Eliminar'; let confirmed = false;
       remove.addEventListener('click', async () => {
         if (!confirmed) { confirmed = true; remove.textContent = 'Confirmar eliminación'; return; }

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Un estudio local de láminas y luz para imaginar tu espacio.",
+  "description": "Estudio local de láminas y cuadros con vista previa a escala.",
   "license": "MIT",
   "scripts": {
     "start": "node scripts/serve.mjs",

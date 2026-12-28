@@ -1,16 +1,16 @@
 # Pliego
 
-Last updated: 2026-11-14
+Last updated: 2026-12-21
 
-- Owner intent: personal Notion interior-design brief, paintings/posters first,
-  then lamps. The owner delegated choices and authorized portfolio source,
-  free focused checks/temporary CI and Vercel publication. Preserve user work.
+- Owner scope: prints and framed wall art only. This supersedes the earlier
+  lighting plan. Preserve version 1 records and validate legacy imports.
+  Keep new exports, controls and preview focused on art, frame and wall.
 - Read README.md and docs/specs/studio.md. Browser-native modules, semantic HTML,
   CSS and Node built-ins; no runtime package or build/install requirement.
 - Original procedural artwork only. No borrowed artist names/images, invented
   merchandise, orders/payments, generative-model or physical-product claims.
 - Exports are literal SVG at selected physical dimensions and a 2400px-long-edge
-  PNG preview. Room geometry is proportional; light is illustrative, not lux.
+  PNG preview. Room geometry is proportional.
 - Validate every persisted/imported field. Never render user strings as markup.
   Existing malformed storage must stay intact; offer raw recovery. Append-only
   saved versions use Web Locks; never overwrite a user draft on storage events.

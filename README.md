@@ -4,17 +4,20 @@
 > **Project family:** [Web & Creative Apps](https://github.com/alvarovillalbaa#web-and-creative-apps) · **Area:** Design
 <!-- project-family:end -->
 
-Last updated: 2026-11-14
+Last updated: 2026-12-21
 
-A Spanish-first poster and lighting studio. Create original generative artwork,
-adjust palette/size/margins/frame, preview its scale on your wall, and explore
-floor/pendant/table lamp forms. Download the actual poster SVG at physical size,
-a2400px-high PNG preview, a room SVG or an editable JSON project. Save immutable
-local versions and reopen them without an account.
+A Spanish-first studio for prints and framed wall art. Create original artwork,
+adjust the palette, size, margins and frame, and preview it to scale on your wall.
+Download an SVG at physical size, a 2400px-high PNG preview, a room SVG or an
+editable JSON project. Save immutable local versions without an account.
 
-**[Open Pliego](https://pliego-zeta.vercel.app)** ·
-[Desktop](docs/results/2026/11-14/attempt-1/B01.png) ·
-[Phone](docs/results/2026/11-14/attempt-1/B02.png)
+The editor reads version 1 projects and opens the artwork, wall and frame.
+New exports use version 2. Saving a new version keeps previous records intact.
+Older builds cannot read the new library format. Export projects before moving
+between builds.
+
+[Hosted studio](https://pliego-zeta.vercel.app) ·
+[November screenshots and checks, before the scope change](docs/results/2026/11-14/studio.md)
 
 Runtime: ten static files, native ES modules, HTML/CSS/SVG and browser APIs.
 No dependencies, tracking, account, AI provider or database. System fonts and
@@ -40,7 +43,7 @@ Storage events refresh the library without replacing the current draft.
 Local versions are not cloud backups. Clearing site data removes them; export
 JSON to keep a copy. Private mode/storage quota/unsupported Web Locks may prevent
 saving; exports and the working draft remain available. PNG is a preview, not a
-300dpi print claim. Room scale is proportional; light is illustrative, not lux.
+300dpi print claim. Room geometry is proportional.
 No physical commerce/manufacturing or generative-AI acceptance is implied.
 
 See the [owner brief and contract](docs/specs/studio.md) and the
@@ -49,4 +52,4 @@ MIT licensed. [Qualification and delivery](docs/results/2026/11-14/studio.md)
 records24 local core passes, four first-run hosted journeys and one changed
 recovery completion. All40 public HTTP bodies, eight downloads and16 original
 outer streams verify. The original and updated recovery screenshots remain
-separate. Physical print/color/lighting, devices and commerce remain open.
+separate. Physical print/color, devices and commerce remain open.
