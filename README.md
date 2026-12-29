@@ -53,3 +53,5 @@ records24 local core passes, four first-run hosted journeys and one changed
 recovery completion. All40 public HTTP bodies, eight downloads and16 original
 outer streams verify. The original and updated recovery screenshots remain
 separate. Physical print/color, devices and commerce remain open.
+
+[References](REFERENCES.md) · [Sources](SOURCES.md) · [Evidence limits](GAPS.md)
