@@ -4,6 +4,22 @@
 > **Project family:** [Web & Creative Apps](https://github.com/alvarovillalbaa#web-and-creative-apps) · **Area:** Design
 <!-- project-family:end -->
 
+**Try a print on your wall before you choose a size.**
+
+[![Pliego studio showing a Sol de tarde print in the Arcilla palette and physical size controls](docs/launch/preview.png)](docs/launch/index.html)
+
+[Interactive demo](docs/launch/index.html) · [Watch the 30-second walkthrough](docs/launch/demo.mp4) · [Five walkthroughs](docs/launch/use-cases.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+
+**Try it offline.** Download the demo with GitHub’s **Download raw file** button and open the HTML file in a browser. No sign-in, API key or network connection is needed. Choose one of three compositions, change the palette and compare five sizes against the same wall. Export the print alone as SVG. This portable study embeds the project’s own renderer. [Open the Spanish studio](https://pliego-zeta.vercel.app) for editable project files, saved versions and more formats.
+
+**Run the full studio in one command** from a checkout with Node 22+. Open `http://127.0.0.1:4173`. There are no dependencies to install.
+
+```sh
+npm start
+```
+
+---
+
 Last updated: 2026-12-21
 
 A Spanish-first studio for prints and framed wall art. Create original artwork,
